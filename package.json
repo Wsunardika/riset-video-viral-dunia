@@ -1,0 +1,1 @@
+{"description":"Riset video viral seluruh dunia per negara & platform + Studio Video dengan narasi Bahasa Indonesia","name":"riset-video-viral-dunia","private":true,"scripts":{"dev":"npx vercel dev","start":"npx serve public"},"type":"module","version":"1.0.0"}

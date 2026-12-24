@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Riset Video Viral Dunia</title>
+<meta name="theme-color" content="#111827">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon.svg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>🔥 Riset Video Viral Dunia</h1>
+  <button id="installBtn" hidden>Install di HP</button>
+</header>
+<div id="keyBanner" class="banner" hidden>
+  ⚠️ Fitur riset, gambar, naskah, dan suara butuh <b>OPENAI_API_KEY</b> yang belum diatur.
+  Di Vercel: Project → Settings → Environment Variables → tambah <code>OPENAI_API_KEY</code>, lalu redeploy.
+  Render video dari scene yang sudah ada tetap bisa dipakai.
+</div>
+<nav>
+  <button data-tab="riset" class="active">Riset</button>
+  <button data-tab="bookmark">Bookmark (<span id="bmCount">0</span>)</button>
+  <button data-tab="riwayat">Riwayat</button>
+  <button data-tab="studio">Studio Video</button>
+</nav>
+
+<section id="tab-riset">
+  <div class="controls">
+    <label>Negara <select id="country"></select></label>
+    <label>Aplikasi <select id="platform"></select></label>
+    <label>Periode
+      <select id="period"><option>hari ini</option><option selected>minggu ini</option><option>bulan ini</option></select>
+    </label>
+    <label>Topik/niche (opsional) <input id="topic" placeholder="mis. keuangan, komedi, masak"></label>
+    <button id="researchBtn" class="primary">Riset sekarang</button>
+  </div>
+  <p id="researchStatus" class="muted"></p>
+  <div id="trends"></div>
+</section>
+
+<section id="tab-bookmark" hidden><div id="bookmarks"></div></section>
+<section id="tab-riwayat" hidden><div id="history"></div></section>
+
+<section id="tab-studio" hidden>
+  <h2>Studio Video</h2>
+  <p class="muted" id="studioTrend">Pilih tren dari tab Riset/Bookmark lalu tekan "Buat video", atau isi manual di bawah.</p>
+  <div class="controls">
+    <label>Judul/ide video <input id="videoTitle" placeholder="Ide video kamu"></label>
+    <label>Gaya visual
+      <select id="style"><option>anime</option><option>sinematik</option><option>animasi 3D</option><option>komik</option><option>ilustrasi</option></select>
+    </label>
+    <label>Rasio
+      <select id="ratio"><option>9:16</option><option>1:1</option><option>16:9</option></select>
+    </label>
+    <label>Jumlah scene <input id="sceneCount" type="number" min="2" max="10" value="5"></label>
+    <label>Detik per scene <input id="sceneSecs" type="number" min="2" max="10" value="4"></label>
+    <label>Suara narasi
+      <select id="voice">
+        <option value="pria1">Pria 1 (dalam)</option><option value="pria2">Pria 2</option>
+        <option value="wanita1">Wanita 1</option><option value="wanita2">Wanita 2</option>
+      </select>
+    </label>
+    <button id="makeScriptBtn" class="primary">Buat naskah + gambar</button>
+  </div>
+  <p id="studioStatus" class="muted"></p>
+  <div id="scenes"></div>
+  <div id="captionBox" hidden>
+    <h3>Caption siap posting</h3>
+    <textarea id="caption" rows="4"></textarea>
+    <button id="copyCaption">Salin caption + hashtag</button>
+  </div>
+  <div class="renderBox">
+    <button id="renderBtn" class="primary">Render video + suara</button>
+    <progress id="renderProgress" max="100" value="0" hidden></progress>
+    <span id="renderStatus" class="muted"></span>
+    <div id="renderResult"></div>
+  </div>
+</section>
+<script src="app.js"></script>
+</body>
+</html>
