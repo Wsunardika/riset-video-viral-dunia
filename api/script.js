@@ -1,4 +1,4 @@
-import { requireKey, openai, readBody } from "./_openai.js";
+import { requireKey, geminiText, readBody, textOf, parseJson } from "./_gemini.js";
 
 export const config = { maxDuration: 60 };
 
@@ -11,13 +11,11 @@ Judul: ${trend.title || "-"} | Platform: ${trend.platform || "-"} | Kenapa viral
 Gaya visual: ${style}. Jumlah scene: ${sceneCount}.
 Kembalikan HANYA JSON valid: {"hook":"judul hook","scenes":[{"subtitle":"teks besar maks 8 kata","narration":"narasi voice-over 1-2 kalimat","imagePrompt":"prompt gambar bahasa Inggris, gaya ${style}, tanpa teks"}],"caption":"caption siap posting","hashtags":["#..."]}`;
   try {
-    const r = await openai(key, "chat/completions", {
-      model: process.env.OPENAI_MODEL || "gpt-4o-mini",
-      response_format: { type: "json_object" },
-      messages: [{ role: "user", content: prompt }],
+    const data = await geminiText(key, {
+      contents: [{ parts: [{ text: prompt }] }],
+      generationConfig: { responseMimeType: "application/json" },
     });
-    const data = await r.json();
-    res.status(200).json(JSON.parse(data.choices[0].message.content));
+    res.status(200).json(parseJson(textOf(data)));
   } catch (e) {
     res.status(502).json({ error: `Pembuatan naskah gagal: ${e.message}` });
   }
